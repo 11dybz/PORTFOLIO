@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DCF — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Navigation -->
+<nav>
+  <a href="#hero" class="nav-logo">DCF<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#interests">Interests</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#" class="nav-resume-btn" onclick="openResumeModal(event)">Resume</a></li>
+  </ul>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+</nav>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#about" onclick="closeMobileMenu()">01 — About</a>
+  <a href="#projects" onclick="closeMobileMenu()">02 — Projects</a>
+  <a href="#skills" onclick="closeMobileMenu()">03 — Tech Stack</a>
+  <a href="#interests" onclick="closeMobileMenu()">04 — Interests</a>
+  <a href="#contact" onclick="closeMobileMenu()">05 — Contact</a>
+  <a href="#" onclick="closeMobileMenu(); openResumeModal(event);" style="color: var(--blue);">↗ View Resume</a>
+</div>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <p class="hero-eyebrow">// Available for opportunities</p>
+  <h1 class="hero-name">
+    <span class="stroke-text">Dave</span><br />
+    C<span class="blue-dot">.</span> Fontelar
+  </h1>
+  <p class="hero-tagline">
+    BS Information Technology undergraduate &amp; full-stack / UI/UX developer —
+    crafting intelligent web systems and interfaces that balance form with function.
+  </p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn-primary">Explore Work</a>
+    <a href="#contact" class="btn-secondary">Get in touch</a>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- About -->
+<section id="about">
+  <p class="section-label reveal">// 01 — About</p>
+  <h2 class="section-title reveal">Who I am</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        Hey, I'm <strong>Dave</strong> — an IT student based in Manila with a genuine passion for how software engineering, data intelligence, and design intersect. I believe great software isn't just functional; it's <span class="highlight">felt</span>.
+      </p>
+      <p>
+        My work spans <strong>UI/UX design</strong>, <strong>full-stack web architecture</strong>, and <strong>machine learning integration</strong> — building responsive, intuitive applications backed by clean data pipelines.
+      </p>
+      <p>
+        I'm actively looking for <strong>internships and professional opportunities</strong> where I can grow, contribute, and turn ideas into real products. If you're building something meaningful, let's talk.
+      </p>
+    </div>
+    <div class="edu-card reveal">
+      <p class="edu-badge">// Education</p>
+      <h3>Bachelor of Science in<br />Information Technology</h3>
+      <p>Pamantasan ng Lungsod ng Maynila<br />Manila, Philippines</p>
+      <div class="status-pill">
+        <div class="status-dot"></div>
+        Currently Enrolled — 3rd Year Undergraduate
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- Featured Projects -->
+<section id="projects">
+  <p class="section-label reveal">// 02 — Selected Work</p>
+  <h2 class="section-title reveal">Featured Projects</h2>
+
+  <div class="projects-grid">
+    <!-- Project 1: Triple R & A Car Rental -->
+    <article class="project-card reveal">
+      <a
+        href="https://tripleranda.vercel.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="project-card-link"
+        aria-label="Open Triple R & A Car Rental Live App"
+      ></a>
+      <div>
+        <div class="project-top">
+          <span class="project-num">01 // FULL-STACK &amp; FORECASTING</span>
+          <div class="project-top-right">
+            <span class="project-tag">Fleet Operations</span>
+            <span class="project-external-icon">↗</span>
+          </div>
+        </div>
+        <h3 class="project-title">Triple R &amp; A Car Rental</h3>
+        <p class="project-subtitle">Full-Stack Fleet Management &amp; Demand Forecasting Platform</p>
+        <p class="project-desc">
+          An end-to-end vehicle booking and fleet intelligence system built with React, Node.js, Express, MongoDB, and Python. Features JWT role-based access control, customer KYC identity document verification, automated PDF receipt generation, and ARIMA time-series forecasting to anticipate seasonal rental demand.
+        </p>
+        <div class="tech-pills">
+          <span class="tech-pill">React</span>
+          <span class="tech-pill">Node.js &amp; Express</span>
+          <span class="tech-pill">MongoDB</span>
+          <span class="tech-pill">Python ARIMA</span>
+          <span class="tech-pill">JWT &amp; KYC</span>
+          <span class="tech-pill">PDF Automation</span>
+        </div>
+      </div>
+      <div class="project-footer">
+        <button
+          type="button"
+          class="project-action-btn"
+          onclick="event.stopPropagation(); openProjectModal('carrental')"
+        >
+          Inspect Architecture <span>→</span>
+        </button>
+        <span class="project-live-hint">Click card to launch live app ↗</span>
+      </div>
+    </article>
+
+    <!-- Project 2: Retainify -->
+    <article class="project-card reveal">
+      <a
+        href="https://pe-3-system-deployed-1.onrender.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="project-card-link"
+        aria-label="Open Retainify Live App"
+      ></a>
+      <div>
+        <div class="project-top">
+          <span class="project-num">02 // ML &amp; WEB SYSTEM</span>
+          <div class="project-top-right">
+            <span class="project-tag">Academic Analytics</span>
+            <span class="project-external-icon">↗</span>
+          </div>
+        </div>
+        <h3 class="project-title">Retainify</h3>
+        <p class="project-subtitle">Student Academic Attrition Risk &amp; Performance Forecasting</p>
+        <p class="project-desc">
+          A web-based early-warning and academic analytics platform built on the MERN stack and a Python FastAPI machine learning microservice. Uses Random Forest classification and Linear Regression to predict student attrition risk and GPA trajectories, paired with Gemini AI support insights and automated Brevo email interventions.
+        </p>
+        <div class="tech-pills">
+          <span class="tech-pill">MongoDB</span>
+          <span class="tech-pill">Express</span>
+          <span class="tech-pill">React</span>
+          <span class="tech-pill">Node.js</span>
+          <span class="tech-pill">Python FastAPI</span>
+          <span class="tech-pill">Random Forest</span>
+          <span class="tech-pill">Gemini AI</span>
+        </div>
+      </div>
+      <div class="project-footer">
+        <button
+          type="button"
+          class="project-action-btn"
+          onclick="event.stopPropagation(); openProjectModal('retainify')"
+        >
+          Inspect Architecture <span>→</span>
+        </button>
+        <span class="project-live-hint">Click card to launch live app ↗</span>
+      </div>
+    </article>
+
+    <!-- Project 3: Rizzume -->
+    <article class="project-card reveal">
+      <a
+        href="https://aet-finals-production.up.railway.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="project-card-link"
+        aria-label="Open Rizzume Live App"
+      ></a>
+      <div>
+        <div class="project-top">
+          <span class="project-num">03 // FULL-STACK &amp; INTERACTIVE UI</span>
+          <div class="project-top-right">
+            <span class="project-tag">Cloud Deployment</span>
+            <span class="project-external-icon">↗</span>
+          </div>
+        </div>
+        <h3 class="project-title">Rizzume</h3>
+        <p class="project-subtitle">Swipe-Based Team Portfolio &amp; Developer Matching Platform</p>
+        <p class="project-desc">
+          An interactive developer portfolio and collaboration showcase built with Java, Spring Boot, Tailwind CSS, and vanilla JavaScript. Features gesture-driven swipe physics, real-time messaging and WebRTC video calling, city-level location discovery, QR-verified digital developer passes, and session-backed profile customization.
+        </p>
+        <div class="tech-pills">
+          <span class="tech-pill">Java</span>
+          <span class="tech-pill">Spring Boot</span>
+          <span class="tech-pill">JavaScript</span>
+          <span class="tech-pill">REST API</span>
+          <span class="tech-pill">WebRTC</span>
+          <span class="tech-pill">QR Verification</span>
+        </div>
+      </div>
+      <div class="project-footer">
+        <button
+          type="button"
+          class="project-action-btn"
+          onclick="event.stopPropagation(); openProjectModal('rizzume')"
+        >
+          Inspect Architecture <span>→</span>
+        </button>
+        <span class="project-live-hint">Click card to launch live app ↗</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- Skills -->
+<section id="skills">
+  <p class="section-label reveal">// 03 — Tech Stack</p>
+  <div class="skills-header reveal">
+    <h2 class="section-title">Languages &amp; Tools</h2>
+    <div class="skills-controls">
+      <div class="filter-tabs" role="tablist">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="frontend">Frontend &amp; UI/UX</button>
+        <button class="filter-tab" data-filter="backend">Backend &amp; Systems</button>
+        <button class="filter-tab" data-filter="data">Data &amp; ML</button>
+        <button class="filter-tab" data-filter="tools">Databases &amp; Tools</button>
+      </div>
+      <div class="skills-nav-btns" aria-label="Scroll skills">
+        <button type="button" class="skills-arrow" id="skillsPrev" aria-label="Scroll left">←</button>
+        <button type="button" class="skills-arrow" id="skillsNext" aria-label="Scroll right">→</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="skills-track-wrap reveal">
+    <div class="skills-grid" id="skillsGrid">
+      <div class="skill-item" data-cat="frontend">
+        <p class="skill-icon">frontend</p>
+        <p class="skill-name">React</p>
+      </div>
+      <div class="skill-item" data-cat="frontend">
+        <p class="skill-icon">script</p>
+        <p class="skill-name">JavaScript</p>
+      </div>
+      <div class="skill-item" data-cat="frontend">
+        <p class="skill-icon">markup</p>
+        <p class="skill-name">HTML5</p>
+      </div>
+      <div class="skill-item" data-cat="frontend">
+        <p class="skill-icon">style</p>
+        <p class="skill-name">CSS3</p>
+      </div>
+      <div class="skill-item" data-cat="frontend">
+        <p class="skill-icon">design</p>
+        <p class="skill-name">UI/UX</p>
+      </div>
+      <div class="skill-item" data-cat="frontend tools">
+        <p class="skill-icon">prototype</p>
+        <p class="skill-name">Figma</p>
+      </div>
+      <div class="skill-item" data-cat="backend">
+        <p class="skill-icon">runtime</p>
+        <p class="skill-name">Node.js</p>
+      </div>
+      <div class="skill-item" data-cat="backend">
+        <p class="skill-icon">framework</p>
+        <p class="skill-name">Express</p>
+      </div>
+      <div class="skill-item" data-cat="backend data">
+        <p class="skill-icon">api / ml</p>
+        <p class="skill-name">FastAPI</p>
+      </div>
+      <div class="skill-item" data-cat="backend">
+        <p class="skill-icon">framework</p>
+        <p class="skill-name">Spring Boot</p>
+      </div>
+      <div class="skill-item" data-cat="backend">
+        <p class="skill-icon">lang</p>
+        <p class="skill-name">Java</p>
+      </div>
+      <div class="skill-item" data-cat="backend">
+        <p class="skill-icon">lang</p>
+        <p class="skill-name">C++</p>
+      </div>
+      <div class="skill-item" data-cat="backend data">
+        <p class="skill-icon">lang</p>
+        <p class="skill-name">Python</p>
+      </div>
+      <div class="skill-item" data-cat="data">
+        <p class="skill-icon">modeling</p>
+        <p class="skill-name">ML &amp; ARIMA</p>
+      </div>
+      <div class="skill-item" data-cat="tools">
+        <p class="skill-icon">nosql</p>
+        <p class="skill-name">MongoDB</p>
+      </div>
+      <div class="skill-item" data-cat="tools">
+        <p class="skill-icon">relational</p>
+        <p class="skill-name">MySQL</p>
+      </div>
+      <div class="skill-item" data-cat="tools">
+        <p class="skill-icon">vcs</p>
+        <p class="skill-name">Git &amp; GitHub</p>
+      </div>
+      <div class="skill-item" data-cat="backend">
+        <p class="skill-icon">paradigm</p>
+        <p class="skill-name">OOP</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- Interests -->
+<section id="interests">
+  <p class="section-label reveal">// 04 — Interests</p>
+  <h2 class="section-title reveal">What drives me</h2>
+  <div class="interests-list">
+    <div class="interest-row reveal">
+      <span class="interest-num">01</span>
+      <span class="interest-title">UI/UX Design</span>
+      <span class="interest-desc">Designing interfaces that are intuitive, beautiful, and human-centered.</span>
+    </div>
+    <div class="interest-row reveal">
+      <span class="interest-num">02</span>
+      <span class="interest-title">Full-Stack Web Engineering</span>
+      <span class="interest-desc">Architecting responsive frontends paired with resilient APIs and databases.</span>
+    </div>
+    <div class="interest-row reveal">
+      <span class="interest-num">03</span>
+      <span class="interest-title">Applied Machine Learning</span>
+      <span class="interest-desc">Turning historical data into predictive models for forecasting and risk detection.</span>
+    </div>
+    <div class="interest-row reveal">
+      <span class="interest-num">04</span>
+      <span class="interest-title">Problem Solving</span>
+      <span class="interest-desc">Breaking down complex challenges with clean, logical thinking.</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- Contact -->
+<section id="contact">
+  <p class="section-label reveal">// 05 — Contact</p>
+  <h2 class="section-title reveal">Let's connect</h2>
+  <div class="contact-grid">
+    <div class="reveal">
+      <p class="contact-intro">
+        I'm open to internships, collaborations, freelance gigs, and full-time opportunities.
+        Feel free to reach out through any of these channels or preview my resume below.
+      </p>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/dave-fontelar-1a0b17392/" target="_blank" rel="noopener noreferrer" class="contact-link">
+          <div>
+            <p class="cl-platform">LinkedIn</p>
+            <p class="cl-label">Dave Fontelar</p>
+          </div>
+          <span class="cl-arrow">→</span>
+        </a>
+        <a href="https://www.facebook.com/01davee" target="_blank" rel="noopener noreferrer" class="contact-link">
+          <div>
+            <p class="cl-platform">Facebook</p>
+            <p class="cl-label">Dave Fontelar</p>
+          </div>
+          <span class="cl-arrow">→</span>
+        </a>
+        <a href="mailto:dave.fontelar01@gmail.com" class="contact-link">
+          <div>
+            <p class="cl-platform">Email</p>
+            <p class="cl-label">dave.fontelar01@gmail.com</p>
+          </div>
+          <span class="cl-arrow">→</span>
+        </a>
+        <button type="button" onclick="openResumeModal(event)" class="contact-link">
+          <div>
+            <p class="cl-platform">Curriculum Vitae</p>
+            <p class="cl-label">Preview &amp; Print Resume</p>
+          </div>
+          <span class="cl-arrow">↗</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <form class="contact-form" id="contactForm" onsubmit="handleFormSubmit(event)" novalidate>
+        <div class="form-group">
+          <label for="senderName">Your Name</label>
+          <input type="text" id="senderName" placeholder="Juan Dela Cruz" required />
+        </div>
+        <div class="form-group">
+          <label for="senderEmail">Email Address</label>
+          <input type="email" id="senderEmail" placeholder="hello@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="senderMessage">Message</label>
+          <textarea id="senderMessage" rows="5" placeholder="Hey Dave, I'd like to discuss..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="align-self: flex-start;">Send Message →</button>
+        <p class="form-note" id="form-note"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">DCF<span>.</span></div>
+  <p>© 2026 Dave C. Fontelar — Manila, Philippines</p>
+  <p>Built with precision &amp; caffeine.</p>
+</footer>
+
+<!-- Project Architecture Modal -->
+<div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <div>
+        <p class="modal-eyebrow" id="pmTag">// Case Study</p>
+        <h3 class="modal-title" id="pmTitle">Project Title</h3>
+      </div>
+      <button class="modal-close" onclick="closeModal('projectModal')">Close [ESC]</button>
+    </div>
+    <div class="modal-body" id="pmBody"></div>
+  </div>
+</div>
+
+<!-- Resume Modal -->
+<div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <div>
+        <p class="modal-eyebrow">// Curriculum Vitae</p>
+        <h3 class="modal-title" id="rmTitle">Dave C. Fontelar</h3>
+      </div>
+      <div style="display:flex; gap:0.6rem;">
+        <button class="btn-primary" style="padding: 0.45rem 1rem; font-size:0.65rem;" onclick="window.print()">Print / Save PDF</button>
+        <button class="modal-close" onclick="closeModal('resumeModal')">Close [ESC]</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="resume-sheet">
+        <div class="resume-top">
+          <div>
+            <h4>Dave Condes Fontelar</h4>
+            <p class="r-sub">BS Information Technology Undergraduate • Full-Stack &amp; UI/UX Developer</p>
+          </div>
+          <div class="r-contact">
+            Manila, Philippines<br />
+            dave.fontelar01@gmail.com<br />
+            linkedin.com/in/dave-fontelar-1a0b17392
+          </div>
+        </div>
+
+        <div class="resume-sec">
+          <h5>Education</h5>
+          <div class="resume-item">
+            <div class="resume-item-head">
+              <span>Pamantasan ng Lungsod ng Maynila — BS Information Technology</span>
+              <span>2024 – Present</span>
+            </div>
+            <p>Manila, Philippines • Relevant Coursework: Data Structures &amp; Algorithms, Object-Oriented Programming, Web System Technology, Advanced Database Systems, Data Analytics, Software Quality Assurance.</p>
+          </div>
+        </div>
+
+        <div class="resume-sec">
+          <h5>Selected Technical Projects</h5>
+          <div class="resume-item">
+            <div class="resume-item-head">
+              <span>Triple R &amp; A Car Rental Management System</span>
+              <span>React + Node + ARIMA</span>
+            </div>
+            <p>Built a fleet booking and management platform with JWT authentication, customer KYC verification, automated PDF receipt generation, and Python ARIMA demand forecasting.</p>
+          </div>
+          <div class="resume-item">
+            <div class="resume-item-head">
+              <span>Retainify — Student Academic Attrition Risk &amp; Performance Forecasting</span>
+              <span>MERN + FastAPI + ML</span>
+            </div>
+            <p>Engineered a full-stack predictive analytics system using Random Forest classification and Linear Regression via Python FastAPI, integrated with Gemini AI recommendations and Brevo automated email alerts.</p>
+          </div>
+          <div class="resume-item">
+            <div class="resume-item-head">
+              <span>Rizzume — Swipe-Based Team Portfolio &amp; Developer Matching Platform</span>
+              <span>Java + Spring Boot + WebRTC</span>
+            </div>
+            <p>Developed an interactive developer matching and team showcase platform with gesture-driven swipe physics, real-time messaging, WebRTC video calling, location discovery, and QR-verified developer passes.</p>
+          </div>
+        </div>
+
+        <div class="resume-sec">
+          <h5>Technical Skills</h5>
+          <div class="resume-item">
+            <p><strong>Languages:</strong> JavaScript (ES6+), Python, Java, C++, HTML5, CSS3, SQL</p>
+            <p><strong>Frameworks &amp; Libraries:</strong> React, Node.js, Express, FastAPI, Spring Boot</p>
+            <p><strong>Databases &amp; Tools:</strong> MongoDB, MySQL, Figma, Git, GitHub, Postman</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
