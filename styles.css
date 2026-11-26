@@ -1010,6 +1010,24 @@ footer p {
   animation: fadeUp 0.25s ease forwards;
 }
 
+/* Custom Cobalt Blue Scrollbar for Modals */
+.modal-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-panel::-webkit-scrollbar-track {
+  background: var(--black);
+}
+
+.modal-panel::-webkit-scrollbar-thumb {
+  background: var(--blue);
+  border-radius: 3px;
+}
+
+.modal-panel::-webkit-scrollbar-thumb:hover {
+  background: var(--blue-hover);
+}
+
 .modal-header {
   display: flex;
   justify-content: space-between;
@@ -1095,16 +1113,16 @@ footer p {
 
 .resume-top {
   display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
   border-bottom: 1px solid var(--border-subtle);
-  padding-bottom: 1rem;
+  padding-bottom: 1.15rem;
   margin-bottom: 1.25rem;
 }
 
 .resume-top h4 {
-  margin: 0;
+  margin: 0 0 0.25rem;
   font-size: 1.25rem;
 }
 
@@ -1114,9 +1132,10 @@ footer p {
 }
 
 .resume-top .r-contact {
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   color: var(--gray-light);
-  text-align: right;
+  text-align: left;
+  line-height: 1.7;
 }
 
 .resume-sec {
@@ -1137,12 +1156,20 @@ footer p {
 
 .resume-item-head {
   display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  font-size: 0.76rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  font-size: 0.78rem;
   color: var(--white);
   font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.resume-item-head span:last-child {
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: var(--blue);
+  letter-spacing: 0.04em;
 }
 
 /* Reveal Animations */
@@ -1213,10 +1240,6 @@ footer p {
 
   .interest-desc {
     display: none;
-  }
-
-  .resume-top .r-contact {
-    text-align: left;
   }
 
   footer {
