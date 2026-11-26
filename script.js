@@ -33,6 +33,28 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   });
 }
 
+// Interactive Hero Grid Spotlight
+const heroSection = document.getElementById('hero');
+const heroGridGlow = document.getElementById('heroGridGlow');
+
+if (heroSection && heroGridGlow) {
+  heroSection.addEventListener('mousemove', e => {
+    const rect = heroSection.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    heroGridGlow.style.setProperty('--mx', `${x}px`);
+    heroGridGlow.style.setProperty('--my', `${y}px`);
+  });
+
+  heroSection.addEventListener('mouseleave', () => {
+    heroGridGlow.style.opacity = '0';
+  });
+
+  heroSection.addEventListener('mouseenter', () => {
+    heroGridGlow.style.opacity = '1';
+  });
+}
+
 // Mobile Navigation Drawer
 const mobileMenuBtn = document.getElementById('mobileMenuBtn');
 const mobileDrawer = document.getElementById('mobileDrawer');

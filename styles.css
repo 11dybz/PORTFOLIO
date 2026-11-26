@@ -216,7 +216,29 @@ nav {
     linear-gradient(90deg, rgba(59, 130, 246, 0.045) 1px, transparent 1px);
   background-size: 60px 60px;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%);
   pointer-events: none;
+}
+
+/* Interactive Bright Grid Layer Revealed by Cursor */
+.hero-grid-glow {
+  position: absolute;
+  inset: 0;
+  --mx: -500px;
+  --my: -500px;
+  background-image:
+    linear-gradient(rgba(59, 130, 246, 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.28) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(240px circle at var(--mx) var(--my), black 0%, rgba(0, 0, 0, 0.45) 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(240px circle at var(--mx) var(--my), black 0%, rgba(0, 0, 0, 0.45) 45%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+#hero:hover .hero-grid-glow {
+  opacity: 1;
 }
 
 .hero-eyebrow {
@@ -1168,7 +1190,7 @@ footer p {
 .resume-item-head span:last-child {
   font-size: 0.68rem;
   font-weight: 400;
-  color: var(--blue);
+  color: var(--white);
   letter-spacing: 0.04em;
 }
 
